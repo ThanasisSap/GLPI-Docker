@@ -1,0 +1,23 @@
+services:
+  glpi:
+    ports: !reset []
+
+    env_file: !reset []
+
+    environment:
+      TZ: Europe/Athens
+      GLPI_DB_HOST: ${GLPI_DB_HOST}
+      GLPI_DB_PORT: ${GLPI_DB_PORT}
+      GLPI_DB_NAME: ${GLPI_DB_NAME}
+      GLPI_DB_USER: ${GLPI_DB_USER}
+      GLPI_DB_PASSWORD: ${GLPI_DB_PASSWORD}
+
+    networks:
+      - default
+      - nginx
+
+networks:
+ 
+  nginx:
+    external: true
+    name: nginxproxymanager_default
